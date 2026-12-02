@@ -151,7 +151,7 @@ export default function Certificates() {
                     className="animate-bounce"
                   />
                 </svg>
-                <span className="transition-all durati on-500 group-hover:translate-x-1">
+                <span className="transition-all duration-500 on-500 group-hover:translate-x-1">
                   Back to home
                 </span>
               </div>
