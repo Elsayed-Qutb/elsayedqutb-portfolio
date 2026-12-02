@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+*{  font-family: "Manrope", sans-serif;}
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+    filter: blur(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.animate-fade {
+  animation: fade 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient 4s ease infinite;
+}
+
+.hello-float {
+  display: inline-block;
+  font-weight: 700;
+  letter-spacing: 3px;
+  animation: helloFloat 3s ease-in-out infinite,
+             helloColor 5s ease-in-out infinite;
+}
+
+@keyframes helloFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes helloColor {
+  0%, 100% {
+    color: #B39DDB;
+    text-shadow: 0 0 8px #B39DDB55;
+  }
+  50% {
+    color: #78A9D4;
+    text-shadow: 0 0 14px #78A9D488;
+  }
+}
