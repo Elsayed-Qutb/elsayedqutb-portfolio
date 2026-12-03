@@ -2,13 +2,13 @@ import React, { useEffect, useState } from "react";
 import myphoto from "../assets/meme.png";
 import background from "../assets/PurpleWallpaper.png";
 import { Link } from "react-router-dom";
-
+import CV from '../assets/CV.png'
 export default function Hero() {
   const words = [
     { title: "Front-End Developer", color: "#B39DDB" },
-    { title: "Sales & Marketing ", color: "#78A9D4" },
     { title: "React Developer", color: "#D5A879" },
-    { title: "Data Analyst", color: "#D5E8E6" },
+    { title: "Responsive Web Design", color: "#78A9D4" },
+    // { title: "Sales & Marketing ", color: "#78A9D4" },
   ];
   const [text, setText] = useState("");
   const [wordIndex, setWordIndex] = useState(0);
@@ -53,6 +53,8 @@ export default function Hero() {
       y: (x - 0.5) * 20,
     });
   };
+  const [showCV, setShowCV] = useState(false);
+  
 
   return (
     <section
@@ -116,10 +118,8 @@ export default function Hero() {
                 </div>
               </span>
             </Link>{" "}
-            <a
-              href="/CV.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
+            <button onClick={() => setShowCV(true)}
+             
               className="cursor-pointer flex justify-center items-center border border-violet-400 font-semibold bg-[#030712] px-3 py-2 rounded-xl gap-2 text-white tracking-wider shadow-xlb hover:scale-105 duration-500 hover:ring-1 hover:border-violet-300 font-mono w-7/12 md:w-4/12"
             >
               View CV
@@ -138,7 +138,7 @@ export default function Hero() {
                   className="animate-bounce"
                 />
               </svg>
-            </a>{" "}
+            </button>{" "}
           </div>
         </div>
         <div
@@ -155,6 +155,29 @@ export default function Hero() {
           ></img>
         </div>
       </div>
+      {showCV && (
+  <div
+    onClick={() => setShowCV(false)}
+    className="fixed inset-0 z-[9999] bg-black/90 backdrop-blur-md
+    flex items-center justify-center p-4 "
+  >
+    <button
+      onClick={() => setShowCV(false)}
+      className="absolute top-5 right-6 text-white text-4xl
+      hover:text-violet-400 transition "
+    >
+      ×
+    </button>
+
+    <img
+      src={CV}
+      alt="Elsayed Qutb CV"
+      onClick={(e) => e.stopPropagation()}
+      className="max-w-full max-h-[90vh] object-contain
+      rounded-xl shadow-2xl mt-5 "
+    />
+  </div>
+)}
     </section>
   );
 }
