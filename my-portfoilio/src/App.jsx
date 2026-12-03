@@ -10,6 +10,7 @@ import Home from "./page/Home";
 import ProjectsPage from "./page/projectspage";
 import Contactpage from "./page/Contactpage";
 import Certificates from "./page/Certificates";
+import { Analytics } from "@vercel/analytics/react";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -32,6 +33,7 @@ export default function App() {
         <Route path="/contact" element={<Contactpage />} />
         <Route path="/certificates" element={<Certificates />} />
       </Routes>
+      <Analytics />
     </BrowserRouter>
   );
 }
