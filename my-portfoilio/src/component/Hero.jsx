@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import myphoto from "../assets/meme.png";
 import background from "../assets/PurpleWallpaper.png";
 import { Link } from "react-router-dom";
-import CV from '../assets/CV.png'
+import CV from '../assets/cvfront.png'
 export default function Hero() {
   const words = [
     { title: "Front-End Developer", color: "#B39DDB" },
@@ -169,7 +169,7 @@ export default function Hero() {
       ×
     </button>
 
-    <img
+    <img 
       src={CV}
       alt="Elsayed Qutb CV"
       onClick={(e) => e.stopPropagation()}
